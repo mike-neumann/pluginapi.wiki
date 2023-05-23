@@ -75,13 +75,6 @@ So lets head on over back to our main class and register our newly created item!
 public class MyPlugin extends RPlugin {
     @Override
     public void onPluginEnable() {
-        // LISTENER
-        getListenerManager().register(new MyListener());                        // <- Singular listener registration
-        getListenerManager().registerAll("PACKAGE NAME OF MULTIPLE LISTENERS"); // <- Multiple listener registration
-        Bukkit.getPluginManager().registerEvents(this, new MyAwesomeListener()) // <- WORKS, BUT NOT RECOMMENDED!
-
-
-        // ITEMSTACK
         getItemStackManager().register(new MyItem());                            // <- Singular itemstack registration
         getItemStackManager().registerAll("PACKAGE NAME OF MULTIPLE LISTENERS"); // <- Multiple itemstack registration
     }
