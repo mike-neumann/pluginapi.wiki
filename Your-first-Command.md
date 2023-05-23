@@ -60,17 +60,6 @@ So again, we head on over back to our main class and register the command within
 public class MyPlugin extends RPlugin {
     @Override
     public void onPluginEnable() {
-        // LISTENER
-        getListenerManager().register(new MyListener());                          // <- Singular listener registration
-        getListenerManager().registerAll("PACKAGE NAME OF MULTIPLE LISTENERS");   // <- Multiple listener registration
-        Bukkit.getPluginManager().registerEvents(this, new MyAwesomeListener())   // <- WORKS, BUT NOT RECOMMENDED!
-
-
-        // ITEMSTACK
-        getItemStackManager().register(new MyItem());                             // <- Singular itemstack registration
-        getItemStackManager().registerAll("PACKAGE NAME OF MULTIPLE ITEMSTACKS"); // <- Multiple itemstack registration
-
-        // COMMAND
         getCommandManager().register(new MyCommand());                            // <- Singular command registration
         getCommandManager().registerAll("PACKAGE NAME OF MULTIPLE COMMANDS");     // <- Multiple command registration
     }
@@ -88,7 +77,7 @@ version: 1.0
 main: PACKAGE.TO.YOUR.MAIN.CLASS.MyPlugin
 api-version: 1.16
 commands:
-  mycommand:
+  mycommand: # <- THIS IS THE COMMAND NAME WE SPECIFIED IN OUR COMMAND INFO ANNOTATION!
 ```
 
 DONE!  
