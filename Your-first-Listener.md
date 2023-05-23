@@ -29,7 +29,6 @@ To do this, we head on over back to our main class and register the listener we 
 public class MyPlugin extends RPlugin {
     @Override
     public void onPluginEnable() {
-        // LISTENER
         getListenerManager().register(new MyListener());                        // <- Singular listener registration
         getListenerManager().registerAll("PACKAGE NAME OF MULTIPLE LISTENERS"); // <- Multiple listener registration
         Bukkit.getPluginManager().registerEvents(this, new MyAwesomeListener()) // <- WORKS, BUT NOT RECOMMENDED!
